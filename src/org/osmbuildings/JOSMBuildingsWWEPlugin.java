@@ -217,8 +217,7 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
         CB_Draggable.addActionListener(this);
 
         CB_DrawOutline.addActionListener(this);
-        CB_ApplyRoofTextures.addActionListener(this);
-
+        
         BT_Clear.addActionListener(this);
         BT_Delete.addActionListener(this);
 
@@ -253,7 +252,6 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
             SP_Opacity.setValue(Integer.parseInt(config.getAttribute("opacity")));
             layer.setOpacity(SP_Opacity.getValue() / 100d);
             CB_DrawOutline.setSelected(config.getAttribute("drawOutline").equals("true"));
-            CB_ApplyRoofTextures.setSelected(config.getAttribute("applyRoofTextures").equals("true"));
             SP_Rows.setValue(Integer.parseInt(config.getAttribute("rows")));
             CB_FixedLighting.setSelected(config.getAttribute("fixedLighting").equals("true"));
             CB_Draggable.setSelected(config.getAttribute("draggable").equals("true"));
@@ -311,7 +309,6 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
         config.setAttribute("maxTiles", SP_MaxTiles.getValue().toString());
         config.setAttribute("opacity", "" + SP_Opacity.getValue());
         config.setAttribute("drawOutline", "" + CB_DrawOutline.isSelected());
-        config.setAttribute("applyRoofTextures", "" + CB_ApplyRoofTextures.isSelected());
         config.setAttribute("rows", SP_Rows.getValue().toString());
         config.setAttribute("fixedLighting", "" + CB_FixedLighting.isSelected());
         config.setAttribute("draggable", "" + CB_Draggable.isSelected());
@@ -359,9 +356,6 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
 
         } else if (e.getActionCommand().equals("drawOutline")) {
             layer.setDrawOutline(CB_DrawOutline.isSelected());
-
-        } else if (e.getActionCommand().equals("applyRoofTextures")) {
-            layer.setApplyRoofTextures(CB_ApplyRoofTextures.isSelected());
 
         } else if (e.getActionCommand().equals("draggable")) {
             layer.setDraggable(CB_Draggable.isSelected());
@@ -768,8 +762,6 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
         SP_Rows = new javax.swing.JSpinner();
         jLabel5 = new javax.swing.JLabel();
         CB_DrawOutline = new javax.swing.JCheckBox();
-        jLabel6 = new javax.swing.JLabel();
-        CB_ApplyRoofTextures = new javax.swing.JCheckBox();
         jLabel8 = new javax.swing.JLabel();
         CB_FixedLighting = new javax.swing.JCheckBox();
         jPanel2 = new javax.swing.JPanel();
@@ -903,13 +895,6 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
         CB_DrawOutline.setActionCommand("drawOutline");
         CB_DrawOutline.setPreferredSize(new java.awt.Dimension(26, 26));
 
-        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        jLabel6.setText("Apply roof textures");
-        jLabel6.setPreferredSize(new java.awt.Dimension(200, 26));
-
-        CB_ApplyRoofTextures.setActionCommand("applyRoofTextures");
-        CB_ApplyRoofTextures.setPreferredSize(new java.awt.Dimension(26, 26));
-
         jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel8.setText("Fixed lighting");
         jLabel8.setPreferredSize(new java.awt.Dimension(200, 26));
@@ -937,10 +922,6 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
                         .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(CB_DrawOutline, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(CB_ApplyRoofTextures, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel5Layout.createSequentialGroup()
                         .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
@@ -987,14 +968,10 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
                     .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(CB_DrawOutline, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(CB_ApplyRoofTextures, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(CB_FixedLighting, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(232, Short.MAX_VALUE))
+                .addContainerGap(264, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Settings", jPanel5);
@@ -1081,7 +1058,6 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
     protected javax.swing.JButton BT_Clear;
     protected javax.swing.JButton BT_Delete;
     protected javax.swing.JButton BT_Edit;
-    protected javax.swing.JCheckBox CB_ApplyRoofTextures;
     protected javax.swing.JCheckBox CB_Draggable;
     protected javax.swing.JCheckBox CB_DrawOutline;
     protected javax.swing.JCheckBox CB_DrawProcessingBox;
@@ -1107,7 +1083,6 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
     protected javax.swing.JLabel jLabel3;
     protected javax.swing.JLabel jLabel4;
     protected javax.swing.JLabel jLabel5;
-    protected javax.swing.JLabel jLabel6;
     protected javax.swing.JLabel jLabel7;
     protected javax.swing.JLabel jLabel8;
     protected javax.swing.JLabel jLabel9;

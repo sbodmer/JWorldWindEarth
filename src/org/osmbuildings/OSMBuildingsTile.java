@@ -53,7 +53,6 @@ public class OSMBuildingsTile {
     int y = 0;
     int level = 15;
     double defaultHeight = 10;
-    boolean applyRoofTextures = false;
     boolean draggable = false;
     ShapeAttributes defaultAttrs = null;
     String provider = "";   //--- Base URL provider
@@ -115,7 +114,7 @@ public class OSMBuildingsTile {
         }
     }
 
-    public OSMBuildingsTile(int level, int x, int y, OSMBuildingsTileListener listener, Position center, FileStore store, boolean retrieveRemoteData, long expireDate, double defaultHeight, boolean applyRoofTextures, boolean draggable, ShapeAttributes defaultAttrs, String provider) {
+    public OSMBuildingsTile(int level, int x, int y, OSMBuildingsTileListener listener, Position center, FileStore store, boolean retrieveRemoteData, long expireDate, double defaultHeight, boolean draggable, ShapeAttributes defaultAttrs, String provider) {
         this.x = x;
         this.y = y;
         this.level = level;
@@ -127,7 +126,6 @@ public class OSMBuildingsTile {
         this.expireDate = expireDate;
         this.draggable = draggable;
         this.defaultAttrs = defaultAttrs;
-        this.applyRoofTextures = applyRoofTextures;
         this.provider = provider;
 
         //--- Find the hash of the provider string to determine the cache folder
@@ -397,8 +395,6 @@ public class OSMBuildingsTile {
                 state = STATE_LOADED;
                 if (listener != null) listener.osmBuildingsLoaded(ti);
 
-                if (applyRoofTextures) fetchRoofTextures();
-
                 loaded = true;
                 
             } catch (NullPointerException ex) {
@@ -448,8 +444,6 @@ public class OSMBuildingsTile {
                     state = STATE_LOADED;
                     if (listener != null) listener.osmBuildingsLoaded(ti);
 
-                    if (applyRoofTextures) fetchRoofTextures();
-
                     loaded = true;
                     
                 } else {
@@ -467,122 +461,7 @@ public class OSMBuildingsTile {
             return hr.getBuffer();
         }
 
-        private void fetchRoofTextures() {
-            RoofTextureLoader rtl = new RoofTextureLoader(cachePath + "_roof.png", ti);
 
-            try {
-                //------------------------------------------------------------------
-                //--- Get the roof texture (world wind bing image)
-                //------------------------------------------------------------------
-                URL roof = store.findFile(cachePath + "_roof.png", false);
-                if (roof != null) {
-                    long now = System.currentTimeMillis();
-                    File f = new File(roof.toURI());
-                    if (f.lastModified() < now - expireDate) {
-                        f.delete();
-
-                    } else {
-                        // System.out.println("FOUND LOCAL json");
-                        WorldWind.getTaskService().addTask(rtl);
-
-                    }
-
-                } else {
-                    String s = NASA_BINGMAPS_URL + "?";
-                    s += "service=WMS";
-                    s += "&request=GetMap";
-                    s += "&version=1.1.1";
-                    s += "&srs=EPSG:4326";
-                    s += "&layers=ve";
-                    s += "&styles=";
-                    s += "&transparent=FALSE";
-                    s += "&format=image/png";
-                    s += "&width=2048";
-                    s += "&height=2048";
-                    s += "&bbox=" + bl.longitude.degrees + "," + bl.latitude.degrees + "," + tr.longitude.degrees + "," + tr.latitude.degrees;
-                    // System.out.println("S:" + s);
-                    HTTPRetriever r = new HTTPRetriever(new URL(s), rtl);
-                    r.setConnectTimeout(10000);
-                    r.setReadTimeout(20000);
-                    WorldWind.getRetrievalService().runRetriever(r);
-
-                }
-
-            } catch (Exception ex) {
-                ex.printStackTrace();
-            }
-        }
-
-    }
-
-    private class RoofTextureLoader implements Runnable, RetrievalPostProcessor {
-
-        String path = null;
-        OSMBuildingsTile ti = null;
-
-        private RoofTextureLoader(String file, OSMBuildingsTile ti) {
-            this.path = file;
-            this.ti = ti;
-
-        }
-
-        @Override
-
-        public void run() {
-            try {
-                URL data = store.findFile(path, false);
-                BufferedImage tex = ImageIO.read(data);
-                // Graphics g = tex.getGraphics();
-                // g.setColor(Color.RED);
-                // g.fillRect(0, (tex.getHeight() / 2) - 10, tex.getWidth(), 20);
-
-                float[] texCoords = new float[]{0, 0, 1, 0, 1, 1, 0, 1};
-                tile.setCapImageSource(tex, texCoords, 4);
-
-                renderable.applyRoofTexture(tex, tile.getSector());
-
-            } catch (Exception ex) {
-                ex.printStackTrace();
-
-            }
-        }
-
-        @Override
-        public ByteBuffer run(Retriever retriever) {
-            HTTPRetriever hr = (HTTPRetriever) retriever;
-            try {
-                if (hr.getResponseCode() == HttpURLConnection.HTTP_OK) {
-                    byte b[] = hr.getBuffer().array();
-                    if (b.length == 0) return null;
-
-                    //--- Store to cache file
-                    File f = store.newFile(path);
-                    FileOutputStream fout = new FileOutputStream(f);
-                    fout.write(b);
-                    fout.close();
-
-                    URL data = store.findFile(path, false);
-                    BufferedImage tex = ImageIO.read(data);
-                    // Graphics g = tex.getGraphics();
-                    // g.setColor(Color.RED);
-                    // g.fillRect(0, (tex.getHeight() / 2) - 10, tex.getWidth(), 20);
-
-                    float[] texCoords = new float[]{0, 0, 1, 0, 1, 1, 0, 1};
-                    tile.setCapImageSource(tex, texCoords, 4);
-
-                    renderable.applyRoofTexture(tex, tile.getSector());
-
-                } else {
-                    //---
-
-                }
-
-            } catch (Exception ex) {
-                ex.printStackTrace();
-
-            }
-            return hr.getBuffer();
-        }
     }
 
 }

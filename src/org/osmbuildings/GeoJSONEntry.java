@@ -6,7 +6,6 @@
 package org.osmbuildings;
 
 import gov.nasa.worldwind.formats.geojson.GeoJSONDoc;
-import gov.nasa.worldwind.globes.Globe;
 import gov.nasa.worldwind.render.BasicShapeAttributes;
 import gov.nasa.worldwind.render.Material;
 import gov.nasa.worldwind.render.Renderable;

@@ -137,7 +137,33 @@ public class OSMBuildingsRenderable implements Renderable, PreRenderable, Dispos
         COLORS.put("cream", "#ffffcc");
         COLORS.put("brickred", "#cb4154");
         COLORS.put("bluegreen", "#0d98ba");
-
+        COLORS.put("lightyellow", "#ffff7f");
+        COLORS.put("lightcoral", "#aa5500");
+        COLORS.put("gray", "#625e5d");
+        COLORS.put("grey", "#625e5d");
+        COLORS.put("verde", "#216209");
+        COLORS.put("lightgrey", "#96908b");
+        COLORS.put("darkgrey", "#343432");
+        COLORS.put("silver", "#f3eae2");
+        COLORS.put("white", "#fff5ed");
+        COLORS.put("green", "#165313");
+        COLORS.put("olive", "#2d341a");
+        COLORS.put("beige", "#a88a55");
+        COLORS.put("brown", "#362c1b");
+        COLORS.put("red", "#c50000");
+        COLORS.put("black", "#000000");
+        COLORS.put("maroon", "#c58659");
+        COLORS.put("aqua", "#29d3e6");
+        COLORS.put("tan", "#b69774");
+        COLORS.put("orange", "#e6a500");
+        COLORS.put("lightblue", "#0090ff");
+        COLORS.put("khaki", "#aa5500");
+        COLORS.put("salmon", "#d89c7e");
+        COLORS.put("firebrick", "#d86143");
+        COLORS.put("rosybrown", "#81544c");
+        COLORS.put("darkred", "#81021d");
+        COLORS.put("darksalmon", "#502222");
+        COLORS.put("whitesmoke", "#bcb5b5");
     }
 
     /**
@@ -1162,7 +1188,7 @@ public class OSMBuildingsRenderable implements Renderable, PreRenderable, Dispos
             return c;
 
         } catch (NumberFormatException ex) {
-            //---
+            System.out.println("(W) Color "+value+" not found");
         }
         return Color.LIGHT_GRAY;
 

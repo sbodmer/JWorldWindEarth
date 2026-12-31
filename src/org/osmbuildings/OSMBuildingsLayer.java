@@ -60,7 +60,6 @@ public class OSMBuildingsLayer extends RenderableLayer implements OSMBuildingsTi
     protected double defaultHeight = 10;
     protected boolean drawProcessingBox = true;
     protected boolean drawOutline = false;
-    protected boolean applyRoofTextures = false;
     protected boolean draggable = false;
     protected int cols = 3;
     protected int rows = 3;
@@ -219,7 +218,6 @@ public class OSMBuildingsLayer extends RenderableLayer implements OSMBuildingsTi
                     isNetworkRetrievalEnabled(),
                     getExpiryTime(),
                     defaultHeight,
-                    applyRoofTextures,
                     draggable,
                     produceDefaultShapeAttribute(),
                     provider);
@@ -320,11 +318,7 @@ public class OSMBuildingsLayer extends RenderableLayer implements OSMBuildingsTi
         }
     }
 
-    public void setApplyRoofTextures(boolean applyRoofTextures) {
-        this.applyRoofTextures = applyRoofTextures;
-
-        clearTiles();
-    }
+    
 
     public void setMaxTiles(int maxTiles) {
         this.maxTiles = maxTiles;
@@ -656,7 +650,6 @@ public class OSMBuildingsLayer extends RenderableLayer implements OSMBuildingsTi
                                 isNetworkRetrievalEnabled(),
                                 getExpiryTime(),
                                 defaultHeight,
-                                applyRoofTextures,
                                 draggable,
                                 produceDefaultShapeAttribute(),
                                 provider);

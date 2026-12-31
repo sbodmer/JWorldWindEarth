@@ -32,7 +32,7 @@ import org.worldwindearth.WWEFactory;
 import org.worldwindearth.components.SVGIcon;
 
 /**
- * http://[abcd].data.osmbuildings.org/0.2/sx3pxpz6/tile/${Z}/${X}/${Y}.json
+ * http://data.osmbuildings.org/0.2/sx3pxpz6/tile/${Z}/${X}/${Y}.json
  *
  * @author sbodmer
  */
@@ -188,8 +188,7 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
                 CB_LocalProvider.setSelected(e.getAttribute("localProviderEnabled").equals("true"));
                 try {
                     SP_LocalProviderPort.setValue(Integer.parseInt(e.getAttribute("localProviderPort")));
-                    //--- Let the hard coded one be the source
-                    // TF_LocalProviderAPI.setText(e.getFirstChild().getNodeValue());
+                    CMB_LocalProviderAPI.setSelectedItem(e.getFirstChild().getNodeValue());
 
                 } catch (Exception ex) {
 
@@ -213,7 +212,7 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
             p.setProperty("CACHE_KEEP_DELAY", "30");
             p.setProperty("HOST", "localhost");
             p.setProperty("PORT", "" + SP_LocalProviderPort.getValue());
-            p.setProperty("OSM_API", TF_LocalProviderAPI.getText());
+            p.setProperty("OSM_API", CMB_LocalProviderAPI.getSelectedItem().toString());
 
             if (server == null) {
                 server = new OSMBuildingsTileServer(p, this);
@@ -238,7 +237,7 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
         Element e = config.getOwnerDocument().createElement("Local");
         e.setAttribute("localProviderEnabled", "" + CB_LocalProvider.isSelected());
         e.setAttribute("localProviderPort", "" + SP_LocalProviderPort.getValue());
-        e.appendChild(config.getOwnerDocument().createTextNode(TF_LocalProviderAPI.getText()));
+        e.appendChild(config.getOwnerDocument().createTextNode(CMB_LocalProviderAPI.getSelectedItem().toString()));
         config.appendChild(e);
 
         DefaultTableModel model = (DefaultTableModel) TB_Providers.getModel();
@@ -381,7 +380,7 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
         } else if (e.getActionCommand().equals("localProviderEnabled")) {
             if (CB_LocalProvider.isSelected()) {
                 SP_LocalProviderPort.setEnabled(false);
-                TF_LocalProviderAPI.setEnabled(false);
+                CMB_LocalProviderAPI.setEnabled(false);
                 TF_LocalProviderURL.setText("http://localhost:" + SP_LocalProviderPort.getValue() + "/osmbuildings/${Z}/${X}/${Y}.json");
 
                 Properties p = new Properties();
@@ -389,14 +388,14 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
                 p.setProperty("CACHE_KEEP_DELAY", "30");
                 p.setProperty("HOST", "localhost");
                 p.setProperty("PORT", "" + SP_LocalProviderPort.getValue());
-                p.setProperty("OSM_API", TF_LocalProviderAPI.getText());
+                p.setProperty("OSM_API", CMB_LocalProviderAPI.getSelectedItem().toString());
 
                 server = new OSMBuildingsTileServer(p, this);
                 server.start();
 
             } else {
                 SP_LocalProviderPort.setEnabled(true);
-                TF_LocalProviderAPI.setEnabled(true);
+                CMB_LocalProviderAPI.setEnabled(true);
 
                 if (server != null) server.interrupt();
             }
@@ -470,7 +469,6 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
         SP_LocalProviderPort = new javax.swing.JSpinner();
         TF_LocalProviderURL = new javax.swing.JTextField();
         jLabel9 = new javax.swing.JLabel();
-        TF_LocalProviderAPI = new javax.swing.JTextField();
         jLabel10 = new javax.swing.JLabel();
         LB_LocalProviderStatus = new javax.swing.JLabel();
         LB_Loaded = new javax.swing.JLabel();
@@ -478,6 +476,7 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
         TA_Logs = new javax.swing.JTextArea();
         BT_ClearLogs = new javax.swing.JButton();
         LB_Log = new javax.swing.JLabel();
+        CMB_LocalProviderAPI = new javax.swing.JComboBox<>();
 
         LB_Name.setIcon(new javax.swing.ImageIcon(getClass().getResource("/org/osmbuildings/Resources/Icons/22x22/osmbuildings.png"))); // NOI18N
         java.util.ResourceBundle bundle = java.util.ResourceBundle.getBundle("org/osmbuildings/OSMBuildings"); // NOI18N
@@ -632,8 +631,7 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
         TB_Providers.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"local", "http://localhost:8088/osmbuildings/${Z}/${X}/${Y}.json",  new Integer(15),  new Integer(15)},
-                {"osmbuildings.org", "http://[abcd].data.osmbuildings.org/0.2/sx3pxpz6/tile/${Z}/${X}/${Y}.json",  new Integer(15),  new Integer(15)},
-                {"les-studios-inexistants.ch", "http://kaitan.les-studios-inexistants.ch:8088/osmbuildings/${Z}/${X}/${Y}.json",  new Integer(15),  new Integer(15)}
+                {"osmbuildings.org", "http://[abcd].data.osmbuildings.org/0.2/sx3pxpz6/tile/${Z}/${X}/${Y}.json",  new Integer(15),  new Integer(15)}
             },
             new String [] {
                 "Title", "URL", "Min level", "Max level"
@@ -707,7 +705,7 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
 
         jTabbedPane1.addTab("Providers", PN_Providers);
 
-        jLabel7.setText("<html>To use a client side embeded provider, enable it here and use the specified URL as provider.<br>\nThe OSM API bandwidth is limited, so after a while an error will occur and no more data will be downloaded.<br>\nJust wait a moment before trying again.</html>");
+        jLabel7.setText("<html>To use a client side embeded provider, enable it here and use the specified URL as provider.<br>\nThe Overpass API bandwidth is limited, so after a while an error will occur and no more data will be downloaded.<br>\nJust wait a moment before trying again.</html>");
 
         jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel8.setText("Local Http port");
@@ -725,11 +723,8 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
         TF_LocalProviderURL.setText("http://localhost:8088/${Z}/${X}/${Y}.json");
 
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        jLabel9.setText("OSM Server API URL");
+        jLabel9.setText("Overpass Server API URL");
         jLabel9.setPreferredSize(new java.awt.Dimension(200, 26));
-
-        TF_LocalProviderAPI.setText("https://www.overpass-api.de/api/xapi?");
-        TF_LocalProviderAPI.setEnabled(false);
 
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel10.setText("Enabled");
@@ -753,6 +748,9 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
         LB_Log.setVerticalAlignment(javax.swing.SwingConstants.TOP);
         LB_Log.setPreferredSize(new java.awt.Dimension(52, 26));
 
+        CMB_LocalProviderAPI.setEditable(true);
+        CMB_LocalProviderAPI.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "https://www.overpass-api.de/api" }));
+
         javax.swing.GroupLayout PN_LocalProviderLayout = new javax.swing.GroupLayout(PN_LocalProvider);
         PN_LocalProvider.setLayout(PN_LocalProviderLayout);
         PN_LocalProviderLayout.setHorizontalGroup(
@@ -761,7 +759,7 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
                 .addContainerGap()
                 .addGroup(PN_LocalProviderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane1)
-                    .addComponent(jLabel7, javax.swing.GroupLayout.DEFAULT_SIZE, 780, Short.MAX_VALUE)
+                    .addComponent(jLabel7)
                     .addGroup(PN_LocalProviderLayout.createSequentialGroup()
                         .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -780,7 +778,7 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
                                 .addComponent(SP_LocalProviderPort, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(TF_LocalProviderURL))
-                            .addComponent(TF_LocalProviderAPI)))
+                            .addComponent(CMB_LocalProviderAPI, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PN_LocalProviderLayout.createSequentialGroup()
                         .addComponent(LB_Log, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -806,8 +804,8 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
                     .addComponent(TF_LocalProviderURL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(PN_LocalProviderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(TF_LocalProviderAPI, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(CMB_LocalProviderAPI, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 259, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -833,6 +831,7 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
     protected javax.swing.JButton BT_Edit;
     protected javax.swing.JButton BT_Up;
     protected javax.swing.JCheckBox CB_LocalProvider;
+    protected javax.swing.JComboBox<String> CMB_LocalProviderAPI;
     protected javax.swing.JLabel LB_Description;
     protected javax.swing.JLabel LB_Loaded;
     protected javax.swing.JLabel LB_LocalProviderStatus;
@@ -849,7 +848,6 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
     protected javax.swing.JTable TB_Providers;
     protected javax.swing.JTextField TF_CachePath;
     protected javax.swing.JTextField TF_CacheSize;
-    protected javax.swing.JTextField TF_LocalProviderAPI;
     protected javax.swing.JTextField TF_LocalProviderURL;
     protected javax.swing.JTextField TF_Title;
     protected javax.swing.JTextField TF_Url;
