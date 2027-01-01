@@ -19,7 +19,6 @@ import java.io.*;
 import java.net.*;
 import java.nio.ByteBuffer;
 import java.util.*;
-import javax.imageio.ImageIO;
 
 /**
  * Thread to download the gson data
@@ -37,11 +36,6 @@ public class OSMBuildingsTile {
      */
     static final String NASA_BINGMAPS_URL = "https://worldwind27.arc.nasa.gov/wms/virtualearth";
 
-    /**
-     * Fetch the root texture directly for virtualearth
-     */
-    // static final String BING_URL = "http://a[123].ortho.tiles.virtualearth.net/tiles";
-    // 15/16942/11632.json"
     static java.security.MessageDigest md = null;
 
     /**

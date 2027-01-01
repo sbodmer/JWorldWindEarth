@@ -7,7 +7,6 @@ package org.worldwindearth;
 
 import gov.nasa.worldwind.layers.Layer;
 import java.awt.event.MouseEvent;
-import javax.swing.JToggleButton;
 import org.tinyrcp.TinyPlugin;
 
 /**

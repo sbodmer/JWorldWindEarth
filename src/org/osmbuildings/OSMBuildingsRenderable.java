@@ -331,53 +331,6 @@ public class OSMBuildingsRenderable implements Renderable, PreRenderable, Dispos
 
     }
 
-    /**
-     * Apply the bing roof image to the renderable objects (the passed sector in
-     * the current tile in world coordinate to use for texture mapping)
-     * <p>
-     *
-     * @param tex
-     * @param s
-     */
-    public void applyRoofTexture(BufferedImage tex, Sector sector) {
-        for (Renderable renderable : renderables) {
-            if (renderable instanceof Polygon) {
-                Polygon polygon = (Polygon) renderable;
-                // polygon.getAttributes().setDrawOutline(draw);
-
-            } else if (renderable instanceof ExtrudedPolygon) {
-                ExtrudedPolygon polygon = (ExtrudedPolygon) renderable;
-                boolean innerBounds = (boolean) polygon.getValue(AVKEY_OSMBUILDING_HAS_INNER_BOUNDS);
-                if (innerBounds) {
-                    //--- Well inner bounds exists, no idea what to do with the roof
-
-                } else {
-                    Iterator<LatLon> it = (Iterator<LatLon>) polygon.getOuterBoundary().iterator();
-                    double dlat = sector.getDeltaLatDegrees();
-                    double dlon = sector.getDeltaLonDegrees();
-                    ArrayList<Float> texCoord = new ArrayList<>();
-                    int cnt = 0;
-                    ShapeAttributes att = polygon.getCapAttributes();
-                    att.setImageSource(tex);
-                    while (it.hasNext()) {
-                        LatLon ll = it.next();
-                        double t = (ll.getLatitude().degrees - sector.getMinLatitude().degrees) / dlat;
-                        double s = (ll.getLongitude().degrees - sector.getMinLongitude().degrees) / dlon;
-                        texCoord.add((float) s);
-                        texCoord.add((float) t);
-                        cnt++;
-                    }
-                    float tc[] = new float[texCoord.size()];
-                    for (int i = 0; i < tc.length; i++) tc[i] = texCoord.get(i);
-                    polygon.setCapImageSource(tex, tc, cnt);
-                }
-
-            } else {
-                //---
-            }
-        }
-    }
-
     // **************************************************************************
     // *** Renderable
     // **************************************************************************

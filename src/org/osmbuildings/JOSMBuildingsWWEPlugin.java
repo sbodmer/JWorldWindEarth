@@ -35,6 +35,7 @@ import java.awt.event.MouseListener;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map.Entry;
@@ -53,6 +54,7 @@ import org.w3c.dom.Element;
 import org.worldwindearth.WWE;
 import org.worldwindearth.WWEFactory;
 import org.worldwindearth.WWEPlugin;
+import org.worldwindearth.components.SVGIcon;
 
 /**
  * The factory for the OSMBuidlings
@@ -97,6 +99,11 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
     protected OSMBuildingsTile lastSelectedTile = null;
 
     /**
+     * Tick timer for displaxing the buildings counters
+     */
+    protected javax.swing.Timer timer = null;
+    
+    /**
      * Creates new form OSMBuildingsWWELayerPlugin
      */
     public JOSMBuildingsWWEPlugin(WWEFactory factory, WorldWindow ww, DefaultComboBoxModel<OSMBuildingProvider> list) {
@@ -105,12 +112,19 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
 
         initComponents();
 
+        BT_Add.setIcon(SVGIcon.newIcon(22, "/org/worldwindearth/Resources/Icons/add.svg"));
+        BT_Edit.setIcon(SVGIcon.newIcon(22, "/org/worldwindearth/Resources/Icons/edit.svg"));
+        BT_Delete.setIcon(SVGIcon.newIcon(22, "/org/worldwindearth/Resources/Icons/trash.svg"));
+        
         LI_Entries.setModel(model);
         LI_Tiles.setModel(tiles);
 
         CMB_Providers.setModel(list);
 
         dragger = new BasicDragger(ww);
+        
+        timer = new javax.swing.Timer(1000, this);
+        
     }
 
     //**************************************************************************
@@ -236,6 +250,8 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
         LI_Tiles.setCellRenderer(new JOSMBuildingsTileRenderer());
         LI_Tiles.addMouseListener(this);
         LI_Tiles.addListSelectionListener(this);
+        
+        timer.start();
     }
 
     @Override
@@ -296,6 +312,8 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
 
     @Override
     public void cleanup() {
+        timer.stop();
+        
         layer.dispose();
         ww.removeSelectListener(this);
     }
@@ -351,7 +369,19 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (e.getActionCommand().equals("drawProcessingBox")) {
+        if (e.getSource() == timer) {
+            //--- Count how many renderable object there is
+            int cnt = 0;
+            for (int i=0;i<tiles.getSize();i++) {
+                OSMBuildingsTile tile = tiles.get(i);
+                OSMBuildingsRenderable renderable = tile.getRenderable();
+                if (renderable == null) continue;
+                cnt += renderable.getRenderables().size();
+                
+            }
+            LB_Counter.setText(cnt+" objects");
+            
+        } else if (e.getActionCommand().equals("drawProcessingBox")) {
             layer.setDrawProcessingBox(CB_DrawProcessingBox.isSelected());
 
         } else if (e.getActionCommand().equals("drawOutline")) {
@@ -764,6 +794,7 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
         CB_DrawOutline = new javax.swing.JCheckBox();
         jLabel8 = new javax.swing.JLabel();
         CB_FixedLighting = new javax.swing.JCheckBox();
+        LB_Counter = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         SP_Opacity = new javax.swing.JSlider();
         CMB_Providers = new javax.swing.JComboBox<>();
@@ -828,7 +859,7 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
         BT_Add.setIcon(new javax.swing.ImageIcon(getClass().getResource("/org/worldwindearth/Resources/Icons/add.png"))); // NOI18N
         BT_Add.setToolTipText("add");
         BT_Add.setActionCommand("add");
-        BT_Add.setPreferredSize(new java.awt.Dimension(26, 26));
+        BT_Add.setPreferredSize(new java.awt.Dimension(32, 32));
         jPanel4.add(BT_Add);
 
         BT_Edit.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
@@ -836,7 +867,7 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
         BT_Edit.setToolTipText("edit");
         BT_Edit.setActionCommand("edit");
         BT_Edit.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        BT_Edit.setPreferredSize(new java.awt.Dimension(26, 26));
+        BT_Edit.setPreferredSize(new java.awt.Dimension(32, 32));
         BT_Edit.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         jPanel4.add(BT_Edit);
         jPanel4.add(jSeparator9);
@@ -845,7 +876,7 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
         BT_Delete.setIcon(new javax.swing.ImageIcon(getClass().getResource("/org/worldwindearth/Resources/Icons/remove.png"))); // NOI18N
         BT_Delete.setToolTipText("delete");
         BT_Delete.setActionCommand("delete");
-        BT_Delete.setPreferredSize(new java.awt.Dimension(26, 26));
+        BT_Delete.setPreferredSize(new java.awt.Dimension(32, 32));
         jPanel4.add(BT_Delete);
 
         jPanel3.add(jPanel4, java.awt.BorderLayout.NORTH);
@@ -938,7 +969,7 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
                         .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(CB_Draggable, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(253, Short.MAX_VALUE))
+                .addContainerGap(271, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -976,6 +1007,9 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
 
         jTabbedPane1.addTab("Settings", jPanel5);
 
+        LB_Counter.setText("...");
+        LB_Counter.setPreferredSize(new java.awt.Dimension(150, 21));
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -983,9 +1017,12 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(BT_Clear, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jLabel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jTabbedPane1))
+                    .addComponent(jTabbedPane1)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(BT_Clear, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(LB_Counter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
@@ -996,7 +1033,9 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(BT_Clear)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(BT_Clear)
+                    .addComponent(LB_Counter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
 
@@ -1030,7 +1069,7 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
                         .addComponent(CMB_Providers, 0, 1, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(BT_Apply))
-                    .addComponent(SP_Opacity, javax.swing.GroupLayout.DEFAULT_SIZE, 547, Short.MAX_VALUE)
+                    .addComponent(SP_Opacity, javax.swing.GroupLayout.DEFAULT_SIZE, 565, Short.MAX_VALUE)
                     .addComponent(LB_Provider, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -1063,6 +1102,7 @@ public class JOSMBuildingsWWEPlugin extends javax.swing.JPanel implements WWEPlu
     protected javax.swing.JCheckBox CB_DrawProcessingBox;
     protected javax.swing.JCheckBox CB_FixedLighting;
     protected javax.swing.JComboBox<OSMBuildingProvider> CMB_Providers;
+    protected javax.swing.JLabel LB_Counter;
     protected javax.swing.JLabel LB_Provider;
     protected javax.swing.JList<GeoJSONEntry> LI_Entries;
     protected javax.swing.JList<OSMBuildingsTile> LI_Tiles;

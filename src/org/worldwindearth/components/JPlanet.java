@@ -1936,7 +1936,6 @@ public class JPlanet extends JPanel implements KeyListener, ComponentListener, A
 
         jPanel4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
-        BT_AddLayer.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         BT_AddLayer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/org/worldwindearth/Resources/Icons/add.png"))); // NOI18N
         BT_AddLayer.setToolTipText("new layer");
         BT_AddLayer.setActionCommand("addLayer");

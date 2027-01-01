@@ -107,13 +107,12 @@ public class JWorldWindEarth extends javax.swing.JFrame implements ActionListene
                 UIManager.setLookAndFeel(laf);
 
                 app.setDarkLaf(FlatSVGIcon.isDarkLaf());
-                
+
                 //--- Refresh all already created frames
                 Window frames[] = Window.getWindows();
                 for (int i = 0; i < frames.length; i++) {
                     Thread.currentThread().setContextClassLoader(app.getLoader());
                     SwingUtilities.updateComponentTreeUI(frames[i]);
-                    //--- Sent to all frames the closing event
                     System.out.println("(I) Refresh laf for " + frames[i].getName() + " (" + frames[i].getClass().getName() + ")");
 
                 }
@@ -243,7 +242,6 @@ public class JWorldWindEarth extends javax.swing.JFrame implements ActionListene
             repaint();
 
         } else if (e.getActionCommand().equals("newPlugin")) {
-
             String title = JOptionPane.showInputDialog(this, "Title");
             if (title == null) return;
 
@@ -329,13 +327,12 @@ public class JWorldWindEarth extends javax.swing.JFrame implements ActionListene
 
             }
             app.setDarkLaf(FlatSVGIcon.isDarkLaf());
-            
+
             //--- Refresh all frames
             Window frames[] = Window.getWindows();
             for (int i = 0; i < frames.length; i++) {
                 Thread.currentThread().setContextClassLoader(app.getLoader());
                 SwingUtilities.updateComponentTreeUI(frames[i]);
-                //--- Sent to all frames the closing event
                 System.out.println("(I) Refresh laf for " + frames[i].getName() + " (" + frames[i].getClass().getName() + ")");
 
             }

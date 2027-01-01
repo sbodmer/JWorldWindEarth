@@ -8,6 +8,7 @@ package org.osmbuildings;
 import gov.nasa.worldwind.WorldWind;
 import gov.nasa.worldwind.WorldWindow;
 import gov.nasa.worldwind.cache.FileStore;
+import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
@@ -20,6 +21,8 @@ import javax.swing.Icon;
 import javax.swing.JComponent;
 import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 import javax.swing.table.DefaultTableModel;
 import org.osmbuildings.tileserver.OSMBuildingsTileServer;
 import org.osmbuildings.tileserver.OSMBuildingsTileServerListener;
@@ -155,6 +158,8 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
         BT_Cache.addActionListener(this);
         BT_Clear.addActionListener(this);
 
+        // TB_Providers.setForeground(Color.RED);
+        
         timer.start();
     }
 
@@ -462,6 +467,8 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
         BT_Edit = new javax.swing.JButton();
         jSeparator9 = new javax.swing.JToolBar.Separator();
         BT_Delete = new javax.swing.JButton();
+        jPanel3 = new javax.swing.JPanel();
+        jLabel11 = new javax.swing.JLabel();
         PN_LocalProvider = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
@@ -659,7 +666,6 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
 
         jPanel2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
-        BT_Add.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         BT_Add.setIcon(new javax.swing.ImageIcon(getClass().getResource("/org/worldwindearth/Resources/Icons/add.png"))); // NOI18N
         BT_Add.setToolTipText("add");
         BT_Add.setActionCommand("add");
@@ -702,6 +708,13 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
         jPanel2.add(BT_Delete);
 
         PN_Providers.add(jPanel2, java.awt.BorderLayout.NORTH);
+
+        jPanel3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        jLabel11.setText("The choosen server should serve GeoJSON file to be renderer, for local processing, point to the local provider");
+        jPanel3.add(jLabel11);
+
+        PN_Providers.add(jPanel3, java.awt.BorderLayout.PAGE_END);
 
         jTabbedPane1.addTab("Providers", PN_Providers);
 
@@ -853,6 +866,7 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
     protected javax.swing.JTextField TF_Url;
     protected javax.swing.JLabel jLabel1;
     protected javax.swing.JLabel jLabel10;
+    protected javax.swing.JLabel jLabel11;
     protected javax.swing.JLabel jLabel2;
     protected javax.swing.JLabel jLabel3;
     protected javax.swing.JLabel jLabel4;
@@ -863,6 +877,7 @@ public class JOSMBuildingsWWEFactory extends javax.swing.JPanel implements WWEFa
     protected javax.swing.JLabel jLabel9;
     protected javax.swing.JPanel jPanel1;
     protected javax.swing.JPanel jPanel2;
+    protected javax.swing.JPanel jPanel3;
     protected javax.swing.JScrollPane jScrollPane1;
     protected javax.swing.JScrollPane jScrollPane2;
     protected javax.swing.JToolBar.Separator jSeparator9;
