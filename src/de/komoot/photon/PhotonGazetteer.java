@@ -33,7 +33,7 @@ import java.util.logging.Level;
  */
 public class PhotonGazetteer implements Gazetteer {
 
-    protected static final String GEOCODE_SERVICE = "http://photon.komoot.de/api/?q=";
+    protected static final String GEOCODE_SERVICE = "https://photon.komoot.io/api/?q=";
 
     public List<PointOfInterest> findPlaces(String lookupString) throws NoItemException, ServiceException {
         if (lookupString == null || lookupString.length() < 1)

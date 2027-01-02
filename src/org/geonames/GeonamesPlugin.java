@@ -75,7 +75,7 @@ public class GeonamesPlugin implements WWEGeocodePlugin {
             URL url = new URL(s);
             HttpURLConnection con = (HttpURLConnection) url.openConnection();
             con.setReadTimeout(20000);
-            con.setRequestProperty("User-Agent", "WorldWindEarth (http://github.com, sbodmer@lsi-media.ch)");
+            con.setRequestProperty("User-Agent", "WorldWindEarth (https://github.com/sbodmer/WorldWindEarth)");
 
             DocumentBuilder builder = docBuilder.newDocumentBuilder();
             Document doc = builder.parse(con.getInputStream());
@@ -209,7 +209,7 @@ public class GeonamesPlugin implements WWEGeocodePlugin {
             URL url = new URL(s);
             HttpURLConnection con = (HttpURLConnection) url.openConnection();
             con.setReadTimeout(20000);
-            con.setRequestProperty("User-Agent", "WorldWindEarth (support@lsi-media.ch)");
+            con.setRequestProperty("User-Agent", "WorldWindEarth (https://github.com/sbodmer/WorldWindEarth)");
 
             //--- Parse (create builder, because multi threaded access)
             Document doc = builder.parse(con.getInputStream());

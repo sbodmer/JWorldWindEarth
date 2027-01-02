@@ -5,11 +5,9 @@
  */
 package de.komoot.photon;
 
-import gov.nasa.yahoo.search.*;
 import gov.nasa.worldwind.WorldWindow;
 import gov.nasa.worldwind.geom.LatLon;
 import gov.nasa.worldwind.poi.PointOfInterest;
-import gov.nasa.worldwind.poi.YahooGazetteer;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JComponent;

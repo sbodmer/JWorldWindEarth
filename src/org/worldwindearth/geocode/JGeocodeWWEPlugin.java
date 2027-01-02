@@ -25,6 +25,7 @@ import java.util.HashMap;
 import javax.swing.DefaultListModel;
 import javax.swing.JComponent;
 import javax.swing.JDesktopPane;
+import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
@@ -190,7 +191,10 @@ public class JGeocodeWWEPlugin extends JLayeredPane implements WWEPlugin, Action
             WWEGeocodePlugin p = (WWEGeocodePlugin) f.newPlugin(null);
             p.setup(app, ww);
             geocoders.add(p);
-
+            
+            JLabel jl = new JLabel(p.getPluginFactory().getFactoryIcon(22));
+            jl.setToolTipText(p.getPluginName());
+            PN_Plugins.add(jl);
         }
 
         //--- Create the geocode plugin
@@ -199,7 +203,10 @@ public class JGeocodeWWEPlugin extends JLayeredPane implements WWEPlugin, Action
             WWEGazetteerPlugin p = (WWEGazetteerPlugin) f.newPlugin(null);
             p.setup(app, ww);
             gazetteers.add(p);
-
+            JLabel jl = new JLabel(p.getPluginFactory().getFactoryIcon(22));
+            jl.setToolTipText(p.getPluginName());
+            PN_Plugins.add(jl);
+            
         }
     }
 
@@ -500,9 +507,6 @@ public class JGeocodeWWEPlugin extends JLayeredPane implements WWEPlugin, Action
         PN_Config = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         SL_Opacity = new javax.swing.JSlider();
-        jPanel3 = new javax.swing.JPanel();
-        PB_Waiting = new javax.swing.JProgressBar();
-        BT_Clear = new javax.swing.JButton();
         jPanel6 = new javax.swing.JPanel();
         TAB_Service = new javax.swing.JTabbedPane();
         PN_Reverse = new javax.swing.JPanel();
@@ -525,6 +529,11 @@ public class JGeocodeWWEPlugin extends JLayeredPane implements WWEPlugin, Action
         jPanel7 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         LI_Reverse = new javax.swing.JList<>();
+        jPanel4 = new javax.swing.JPanel();
+        jPanel3 = new javax.swing.JPanel();
+        PB_Waiting = new javax.swing.JProgressBar();
+        BT_Clear = new javax.swing.JButton();
+        PN_Plugins = new javax.swing.JPanel();
         IF_Results = new javax.swing.JInternalFrame();
         PN_Top = new javax.swing.JPanel();
         jScrollPane3 = new javax.swing.JScrollPane();
@@ -546,7 +555,7 @@ public class JGeocodeWWEPlugin extends JLayeredPane implements WWEPlugin, Action
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(SL_Opacity, javax.swing.GroupLayout.DEFAULT_SIZE, 263, Short.MAX_VALUE)
+                .addComponent(SL_Opacity, javax.swing.GroupLayout.DEFAULT_SIZE, 454, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
@@ -558,15 +567,6 @@ public class JGeocodeWWEPlugin extends JLayeredPane implements WWEPlugin, Action
         );
 
         PN_Config.add(jPanel2, java.awt.BorderLayout.NORTH);
-
-        PB_Waiting.setPreferredSize(new java.awt.Dimension(100, 26));
-        jPanel3.add(PB_Waiting);
-
-        BT_Clear.setText("Clear");
-        BT_Clear.setActionCommand("clear");
-        jPanel3.add(BT_Clear);
-
-        PN_Config.add(jPanel3, java.awt.BorderLayout.PAGE_END);
 
         jPanel6.setLayout(new java.awt.BorderLayout());
 
@@ -631,7 +631,7 @@ public class JGeocodeWWEPlugin extends JLayeredPane implements WWEPlugin, Action
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(BT_Search)
-                        .addGap(0, 29, Short.MAX_VALUE))
+                        .addGap(0, 0, Short.MAX_VALUE))
                     .addComponent(TF_City)
                     .addComponent(TF_Street))
                 .addContainerGap())
@@ -675,7 +675,7 @@ public class JGeocodeWWEPlugin extends JLayeredPane implements WWEPlugin, Action
                 .addContainerGap()
                 .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(TF_Place, javax.swing.GroupLayout.DEFAULT_SIZE, 157, Short.MAX_VALUE)
+                .addComponent(TF_Place, javax.swing.GroupLayout.DEFAULT_SIZE, 348, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel5Layout.setVerticalGroup(
@@ -705,6 +705,22 @@ public class JGeocodeWWEPlugin extends JLayeredPane implements WWEPlugin, Action
 
         PN_Config.add(jPanel6, java.awt.BorderLayout.CENTER);
 
+        jPanel4.setLayout(new java.awt.BorderLayout());
+
+        PB_Waiting.setPreferredSize(new java.awt.Dimension(100, 26));
+        jPanel3.add(PB_Waiting);
+
+        BT_Clear.setText("Clear");
+        BT_Clear.setActionCommand("clear");
+        jPanel3.add(BT_Clear);
+
+        jPanel4.add(jPanel3, java.awt.BorderLayout.CENTER);
+
+        PN_Plugins.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        jPanel4.add(PN_Plugins, java.awt.BorderLayout.WEST);
+
+        PN_Config.add(jPanel4, java.awt.BorderLayout.SOUTH);
+
         IF_Results.setClosable(true);
         IF_Results.setDefaultCloseOperation(javax.swing.WindowConstants.HIDE_ON_CLOSE);
         IF_Results.setIconifiable(true);
@@ -733,6 +749,7 @@ public class JGeocodeWWEPlugin extends JLayeredPane implements WWEPlugin, Action
     private javax.swing.JPanel PN_Config;
     private javax.swing.JPanel PN_Geocode;
     private javax.swing.JPanel PN_Places1;
+    private javax.swing.JPanel PN_Plugins;
     private javax.swing.JPanel PN_Reverse;
     private javax.swing.JPanel PN_Top;
     private javax.swing.JSlider SL_Opacity;
@@ -750,6 +767,7 @@ public class JGeocodeWWEPlugin extends JLayeredPane implements WWEPlugin, Action
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;

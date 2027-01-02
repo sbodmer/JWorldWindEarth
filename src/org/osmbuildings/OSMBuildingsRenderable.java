@@ -137,7 +137,9 @@ public class OSMBuildingsRenderable implements Renderable, PreRenderable, Dispos
         COLORS.put("cream", "#ffffcc");
         COLORS.put("brickred", "#cb4154");
         COLORS.put("bluegreen", "#0d98ba");
+        COLORS.put("blue", "#0055ff");
         COLORS.put("lightyellow", "#ffff7f");
+        COLORS.put("teal", "#00ffff");
         COLORS.put("lightcoral", "#aa5500");
         COLORS.put("gray", "#625e5d");
         COLORS.put("grey", "#625e5d");
@@ -152,6 +154,7 @@ public class OSMBuildingsRenderable implements Renderable, PreRenderable, Dispos
         COLORS.put("brown", "#362c1b");
         COLORS.put("red", "#c50000");
         COLORS.put("black", "#000000");
+        COLORS.put("coral", "#ffbbd5");
         COLORS.put("maroon", "#c58659");
         COLORS.put("aqua", "#29d3e6");
         COLORS.put("tan", "#b69774");

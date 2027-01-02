@@ -17,7 +17,7 @@ import org.worldwindearth.WWEFactory;
  * @author sbodmer
  */
 public class JGeocodeWWEFactory extends JPanel implements WWEFactory {
-    public static final String COPYRIGHT_TEXT = "© LSI Media Sàrl";
+    public static final String COPYRIGHT_TEXT = "© NASA";
     
     ResourceBundle bundle = null;
     App app = null;
@@ -130,7 +130,7 @@ public class JGeocodeWWEFactory extends JPanel implements WWEFactory {
         LB_Name.setText(bundle.getString("factory_name")); // NOI18N
 
         LB_Description.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
-        LB_Description.setText("<html><body>\nGeocoding service\n</body></html>");
+        LB_Description.setText("<html><body>\nGeocoding service which used NASA gazetter approach\n</body></html>");
         LB_Description.setVerticalAlignment(javax.swing.SwingConstants.TOP);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);

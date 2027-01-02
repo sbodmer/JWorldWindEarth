@@ -1,6 +1,5 @@
 package de.komoot.photon;
 
-import gov.nasa.yahoo.search.*;
 import gov.nasa.worldwind.WorldWindow;
 import java.util.ResourceBundle;
 import javax.swing.Icon;
